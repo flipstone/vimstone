@@ -68,7 +68,7 @@ Plug 'nvim-telescope/telescope.nvim', { 'commit': '5255aa2' }
 
 Plug 'nvim-telescope/telescope-file-browser.nvim', { 'commit': '626998e' }
 
-Plug 'hrsh7th/cmp-nvim-lsp', { 'commit': '5af77f5' }
+Plug 'hrsh7th/cmp-nvim-lsp', { 'commit': 'cd4ee08' }
 Plug 'hrsh7th/cmp-buffer', { 'commit': '3022dbc' }
 Plug 'hrsh7th/cmp-path', { 'commit': '91ff86c' }
 Plug 'hrsh7th/cmp-cmdline', { 'commit': '8ee981b' }
@@ -259,13 +259,11 @@ lua <<EOF
     capabilities = capabilities,
   }
 
-  vim.lsp.handlers["textDocument/publishDiagnostics"] = vim.lsp.with(
-    vim.lsp.diagnostic.on_publish_diagnostics, {
-      virtual_text = false,
-      underline = true,
-      signs = true,
-    }
-  )
+  vim.diagnostic.config({
+    virtual_text = false,
+    underline = true,
+    signs = true,
+  })
 
   -- Uncomment this if you prefer to turn off lsp logging altogether
   --vim.lsp.set_log_level("off")
@@ -485,7 +483,7 @@ function! init#code_action()
 endfunction
 
 function! init#code_format()
-  :lua vim.lsp.buf.formatting()
+  :lua vim.lsp.buf.format({ async = true })
 endfunction
 
 function! init#go_to_definition()
